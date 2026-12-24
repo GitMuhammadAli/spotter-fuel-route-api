@@ -62,6 +62,7 @@ class ChooseStopsTest(SimpleTestCase):
     def test_two_stations_with_the_same_price(self):
         stops = self.plan("600", ("0", "3.00"), ("300", "3.00"))
         self.assertEqual(sum(gallons for _, gallons, _ in stops), 60)
+        self.assertLessEqual(max(gallons for _, gallons, _ in stops), 50)  # one tank
         self.assertEqual(sum(cost for _, _, cost in stops), D("180.00"))
 
     def test_two_stations_at_the_same_mile(self):
