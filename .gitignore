@@ -4,3 +4,7 @@ __pycache__/
 db.sqlite3
 .env
 .DS_Store
+
+# Provided by Spotter: not ours to publish
+fs-assessment-spotter.pdf
+fuel-prices-for-be-assessment.csv
