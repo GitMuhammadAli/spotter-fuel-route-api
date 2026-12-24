@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Fuel stop planner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Long trip",
+      "request": {
+        "method": "GET",
+        "description": "Several fuel stops. Send it twice: the second answer uses the cached route.",
+        "url": {
+          "raw": "{{base}}/api/trip?start=New York, NY&finish=Los Angeles, CA",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "trip"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "New York, NY"
+            },
+            {
+              "key": "finish",
+              "value": "Los Angeles, CA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Medium trip",
+      "request": {
+        "method": "GET",
+        "description": "About 1,000 miles.",
+        "url": {
+          "raw": "{{base}}/api/trip?start=Chicago, IL&finish=Denver, CO",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "trip"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Chicago, IL"
+            },
+            {
+              "key": "finish",
+              "value": "Denver, CO"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Short trip",
+      "request": {
+        "method": "GET",
+        "description": "Under 500 miles.",
+        "url": {
+          "raw": "{{base}}/api/trip?start=Dallas, TX&finish=Austin, TX",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "trip"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Dallas, TX"
+            },
+            {
+              "key": "finish",
+              "value": "Austin, TX"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Outside the USA",
+      "request": {
+        "method": "GET",
+        "description": "400 with a clear message.",
+        "url": {
+          "raw": "{{base}}/api/trip?start=Toronto, ON&finish=Chicago, IL",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "trip"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Toronto, ON"
+            },
+            {
+              "key": "finish",
+              "value": "Chicago, IL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Unknown place",
+      "request": {
+        "method": "GET",
+        "description": "400 with a clear message.",
+        "url": {
+          "raw": "{{base}}/api/trip?start=Nowhereville, IL&finish=Chicago, IL",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "trip"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Nowhereville, IL"
+            },
+            {
+              "key": "finish",
+              "value": "Chicago, IL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "No road",
+      "request": {
+        "method": "GET",
+        "description": "422: there is no road.",
+        "url": {
+          "raw": "{{base}}/api/trip?start=Honolulu, HI&finish=Denver, CO",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "trip"
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Honolulu, HI"
+            },
+            {
+              "key": "finish",
+              "value": "Denver, CO"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

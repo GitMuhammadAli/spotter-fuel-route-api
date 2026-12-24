@@ -25,17 +25,19 @@ class CleanRowsTest(SimpleTestCase):
         rows = [row(), row(**{"OPIS Truckstop ID": "2", "State": "ON"})]
         self.assertEqual([s["opis_id"] for s in clean_rows(rows)], [1])
 
-    def test_spaces_do_not_hide_a_copy(self):
-        stations = clean_rows([row(), row(City="Tulsa   ")])
-        self.assertEqual([s["city"] for s in stations], ["Tulsa"])
+    def test_spaces_are_removed(self):
+        self.assertEqual(clean_rows([row(City="Tulsa   ")])[0]["city"], "Tulsa")
 
-    def test_a_second_name_does_not_change_the_average(self):
-        prices = [
+    def test_copies_and_second_names_do_not_change_the_average(self):
+        rows = [
             row(),
+            row(City="Tulsa  "),
             row(**{"Truckstop Name": "Other name"}),
             row(**{"Retail Price": "4.00"}),
         ]
-        self.assertEqual(clean_rows(prices)[0]["price"], Decimal("3.5"))
+        stations = clean_rows(rows)
+        self.assertEqual(len(stations), 1)
+        self.assertEqual((stations[0]["name"], stations[0]["price"]), ("Stop", Decimal("3.5")))
 
 
 @skipUnless(DEFAULT_FILE.is_file(), "the price file is not in this folder")
@@ -44,4 +46,4 @@ class RealFileTest(SimpleTestCase):
         with DEFAULT_FILE.open(newline="", encoding="utf-8-sig") as source:
             stations = {s["opis_id"]: s for s in clean_rows(csv.DictReader(source))}
         self.assertEqual(len(stations), 6626)
-        self.assertAlmostEqual(stations[105]["price"], Decimal("3.3373"), places=4)
+        self.assertEqual(stations[105]["price"], Decimal("3.3373"))
