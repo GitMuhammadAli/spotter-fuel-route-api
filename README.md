@@ -3,9 +3,6 @@
 Give it a start and a finish in the USA. It returns the route, the cheapest places to buy fuel and
 the total fuel cost, for a truck that drives 500 miles on a tank and 10 miles on a gallon.
 
-> **Status:** `choose_stops` in `fuel/stops.py` is still being written. Until then its tests fail and
-> a valid trip gives an error.
-
 ## Run it
 
 You need Python 3.12 or newer. No API keys.
@@ -60,8 +57,8 @@ Measured on a laptop with 6 real trips of 195 to 3,324 miles:
 
 | | Time | Routing calls |
 |---|---|---|
-| First request | 0.8 to 1.6 s, mostly waiting for OSRM | 1 |
-| Same trip again | 0.1 to 0.3 s | 0 |
+| First request | 0.8 to 1.8 s, mostly waiting for OSRM | 1 |
+| Same trip again | 0.1 to 0.4 s | 0 |
 
 ## Assumptions
 
